@@ -2,9 +2,11 @@
 
 An early, installable Zotero plugin for finding **supporting information (SI)** and jumping to relevant PDF pages. Targets **Zotero 10.0.x**, matching the local development installation (10.0.9).
 
+**[Download SI Navigator for Zotero (.xpi)](https://github.com/ic3paw/si-navigator/releases/latest/download/si-navigator-0.1.0.xpi)** · [Release notes](https://github.com/ic3paw/si-navigator/releases/latest)
+
 ## Install and use
 
-1. Build with `python3 scripts/build.py`, or use the generated [XPI](./dist/si-navigator-0.1.0.xpi).
+1. Download the `.xpi` file from [GitHub Releases](https://github.com/ic3paw/si-navigator/releases/latest). Choose the XPI asset, not the source-code ZIP. Developers can build it with `python3 scripts/build.py`.
 2. In Zotero, open **Tools → Plugins**, choose the gear menu → **Install Plugin From File…**, and select the XPI.
 3. Select a paper and expand **SI Navigator** in the item pane. It is also available in the PDF reader's item pane.
 4. Click **Find & download SI**. The paper needs a DOI or publisher URL. New papers are processed automatically while the plugin is enabled; the panel checkbox turns this off globally.
@@ -30,7 +32,7 @@ Publisher authentication, anti-bot pages, JavaScript-only downloads, and some re
 
 Downloaded files and tags use normal Zotero storage/sync. The index is local to the session and rebuilt on demand; extracted text is not sent to an AI service. Automatic discovery contacts the paper's publisher/DOI and supplement hosts.
 
-Zotero requires an update URL in the manifest. This development build uses the reserved `example.invalid` domain as an explicit placeholder; **automatic plugin updates are unavailable**. Replace it with a real release manifest before distribution. Install newer development XPIs manually.
+The plugin checks the latest GitHub release's `updates.json` for updates through Zotero's plugin updater. Each release must include both the XPI and its matching update manifest. GitHub hosts the source, downloads, and update metadata; it does not receive extracted PDF text.
 
 ## Development and verification
 
@@ -53,3 +55,7 @@ Verified on Zotero 10.0.9 on macOS: all 13 unit/service tests and the real-app s
 - [Tests](./tests): pure logic, mocked service tests, and real Zotero smoke harness.
 
 Next milestones: real-paper publisher fixtures, reader text-selection shortcuts, persistent indexing, and explicit compound-to-procedure/spectrum links. Structure recognition and OCR need separate evaluation before the click-on-a-structure behavior in the concept mockup can be reliable.
+
+## Publishing a release
+
+Update the version in the manifest and package metadata, run the checks above, and commit the source. Create a GitHub release tagged `v<version>` at that commit and attach both generated files from `dist/`: `si-navigator-<version>.xpi` and `updates.json`. The update manifest includes the XPI's SHA-256 hash; upload the pair from the same build. Update the direct download link above when the version changes.
