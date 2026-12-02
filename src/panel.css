@@ -1,0 +1,25 @@
+.si-panel { font: inherit; color: inherit; padding: 8px 2px 14px; }
+.si-panel * { box-sizing: border-box; }
+.si-panel .si-eyebrow { font-size: 10px; letter-spacing: .12em; opacity: .65; margin: 0 0 8px; }
+.si-panel .si-paper { font-weight: 600; line-height: 1.45; margin: 0 0 14px; }
+.si-panel button, .si-panel input[type="search"] { font: inherit; color: inherit; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); background: transparent; border-radius: 6px; padding: 8px 10px; }
+.si-panel button { cursor: pointer; text-align: start; }
+.si-panel button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.si-panel button:focus-visible, .si-panel input:focus-visible { outline: 2px solid #338bce; outline-offset: 2px; }
+.si-panel button:disabled { opacity: .5; cursor: default; }
+.si-panel .si-primary { background: #276b85; border-color: #276b85; color: white; width: 100%; text-align: center; }
+.si-panel .si-auto { display: flex; align-items: start; gap: 6px; margin-top: 12px; font-size: 11px; line-height: 1.4; }
+.si-panel .si-status { font-size: 12px; line-height: 1.5; }
+.si-panel .si-hint { font-size: 11px; opacity: .7; line-height: 1.5; }
+.si-panel .si-warnings { color: light-dark(#945000, #efb870); font-size: 11px; }
+.si-panel .si-files { display: grid; gap: 6px; margin: 12px 0 18px; }
+.si-panel .si-file { width: 100%; overflow-wrap: anywhere; }
+.si-panel .si-source { font-size: 11px; color: light-dark(#276b85, #83bfd7); overflow-wrap: anywhere; }
+.si-panel summary { cursor: pointer; font-size: 11px; margin: 8px 0; }
+.si-panel .si-search { border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); padding-top: 14px; display: grid; gap: 8px; }
+.si-panel .si-search label { display: grid; gap: 8px; font-size: 12px; }
+.si-panel input[type="search"] { width: 100%; min-width: 0; }
+.si-panel .si-results { display: grid; gap: 8px; }
+.si-panel .si-result { display: grid; gap: 6px; width: 100%; line-height: 1.45; overflow-wrap: anywhere; }
+.si-panel .si-result strong { font-size: 12px; }
+.si-panel .si-result span { font-size: 11px; }
